@@ -5,6 +5,7 @@
 ** Compare two string
 */
 
+#include <stdio.h>
 #include "libmy.h"
 
 // @brief Compare two string
@@ -13,11 +14,13 @@
 // @return The result of the comparison 0 == same\ 1 == different
 int my_strcmp(char *first, char *second)
 {
+    if (first == NULL || second == NULL)
+        return (84);
     if (my_strlen(first) != my_strlen(second))
-        return (1);
+        return (84);
     for (int cnt = 0; first[cnt] != '\0'; cnt++) {
         if (first[cnt] != second[cnt])
-            return (1);
+            return (84);
     }
     return (0);
 }

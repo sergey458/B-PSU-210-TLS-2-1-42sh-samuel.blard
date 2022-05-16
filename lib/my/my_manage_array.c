@@ -36,24 +36,25 @@ int str_count(char **str)
         cnt++;
     return (cnt);
 }
-/**
-* @brief transform a string into an array using a delimiter using strtok
-* @param str the string to transform
-* @param delim the delimiting character
-* @return the array of string
-*/
+
+// @brief transform a string into an array using a delimiter using strtok
+// @param str the string to transform
+// @param delim the delimiting character
+// @return the array of string
 char **my_str_to_word_array(char *str, char delim)
 {
     char **array = NULL;
+    char *dup = NULL;
     char *tmp = NULL;
     int cnt = 0;
 
-    if (str == NULL)
+    dup = my_strcopy(str);
+    if (dup == NULL)
         return (NULL);
-    array = malloc(sizeof(char *) * (char_count(str, delim) + 2));
+    array = malloc(sizeof(char *) * (char_count(dup, delim) + 2));
     if (array == NULL)
         return (NULL);
-    tmp = strtok(str, &delim);
+    tmp = strtok(dup, &delim);
     while (tmp != NULL) {
         array[cnt] = my_strcopy(tmp);
         tmp = strtok(NULL, &delim);
@@ -78,7 +79,7 @@ char **my_str_split(char *str, char delim)
         return (NULL);
     array[0] = malloc(sizeof(char) * (my_strlen(str) + 1));
     array[1] = malloc(sizeof(char) * (my_strlen(str) + 1));
-    for (int cnt = 0, x = 0, y = 0; str[cnt] != '\0'; cnt++) {
+    for(int cnt = 0, x = 0, y = 0; str[cnt] != '\n'; cnt++) {
         if (str[cnt] == delim && x == 0) {
             x++;
             y = 0;
@@ -88,15 +89,4 @@ char **my_str_split(char *str, char delim)
         }
     }
     return (array);
-}
-
-char **copy_array_left(char **array, int nb)
-{
-    char **new_array = NULL;
-
-    new_array = malloc(sizeof(char *) * (str_count(array) - nb));
-    for (int cnt = nb; array[cnt] != NULL; cnt++) {
-        new_array[cnt - nb] = my_strcopy(array[cnt]);
-    }
-    return (new_array);
 }

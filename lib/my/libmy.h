@@ -13,7 +13,6 @@ int my_find_first_occurence(char *str, char c);
 int str_count(char **str);
 char **my_str_to_word_array(char *, char);
 char **my_str_split(char *str, char delim);
-char **copy_array_left(char **array, int nb);
 void my_put_nbr(int nb);
 void my_putchar(char c);
 void my_putstr(char *str);

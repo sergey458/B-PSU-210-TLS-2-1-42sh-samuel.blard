@@ -1,6 +1,6 @@
 ##
 ## EPITECH PROJECT, 2021
-## <DON'T FORGET TO PUT PROJECT NAME HERE!!!!>
+## Minishell2
 ## File description:
 ## Makefile
 ##
@@ -8,13 +8,17 @@
 ## Variable to be modified
 rm = rm -rf
 
-TARGET = project
+TARGET = mysh
 
 CFLAGS = -Iinclude
 
 LDFLAGS = -L./ -lmy
 
-SRC = sources/main.c	\
+SRC = 	sources/mysh.c	\
+		sources/init.c	\
+		sources/my_manage_builtin.c	\
+		sources/cd_builtin.c	\
+		sources/env_builtin.c	\
 
 OBJ = $(SRC:.c=.o)
 
