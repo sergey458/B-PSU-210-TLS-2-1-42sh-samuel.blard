@@ -22,16 +22,11 @@ int execute_command(minishell_t *mysh, char **array)
     int cringe = 0;
     int returned = 0;
 
+    for (; array[cringe] && strlen(array[cringe]) != 0; cringe++);
+    array[cringe] = NULL;
     for (int cnt = 0; mysh->path[cnt]; cnt++) {
         path = my_concat_dir(mysh->path[cnt], array[0]);
-        /*f = access(path, F_OK);
-        x = access(path, X_OK);
-        printf("File|Exist|Execute|%s|\t|%d|\t|%d|\n", path, f, x);*/
         if (access(path, F_OK) == 0 && access(path, X_OK) == 0) {
-            //array[0] = my_strcopy(path);
-            for (; array[cringe] && strlen(array[cringe]) != 0; cringe++);
-            array[cringe] = NULL;
-            //execve(path, array, NULL);
             execve(path, array, transform_list_array(mysh));
             return (0);
         }
