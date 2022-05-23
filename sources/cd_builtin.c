@@ -49,6 +49,7 @@ int cd_add_pwd(minishell_t *mysh)
     free(mysh->pwd);
     mysh->pwd = my_strcopy(mysh->new_pwd);
     set_env(mysh, my_concat("PWD ", mysh->pwd));
+    chdir(mysh->pwd);
     return (0);
 }
 

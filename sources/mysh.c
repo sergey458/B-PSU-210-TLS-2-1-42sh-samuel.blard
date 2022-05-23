@@ -100,7 +100,7 @@ int mish(int argc, char **argv, char **env)
         str[my_strlen(str)] = '\0';
         did_getline_work(mysh_struct, str, byte_read);
     }
-    return (1);
+    return (0);
 }
 
 int main(int argc, char **argv, char **env)

@@ -57,7 +57,7 @@ void set_env(minishell_t *mysh, char *str)
     temp->next->data = array[1];
 }
 
-// @brief //RETURN INSTANT//remove a env_t from the environment from a string
+// @brief remove a env_t from the environment from a string
 // @param mysh the struct from the shell
 // @param str the string to remove from
 void del_env(minishell_t *mysh, char *str)
