@@ -38,7 +38,7 @@ int execute_command(minishell_t *mysh, char **array)
 // @brief execute the command using execve
 // @param @param the struct for the shell
 // @param array containing the command and its arguments
-int exec_command(minishell_t *mysh, char **array)
+void exec_command(minishell_t *mysh, char **array)
 {
     pid_t pid = fork();
 
@@ -46,12 +46,11 @@ int exec_command(minishell_t *mysh, char **array)
         if (execute_command(mysh, array) == -1) {
             my_putstr(array[0]);
             my_putstr(": Command not found.\n");
-            return 1;
+            exit(0);
         }
     } else {
         wait(NULL);
     }
-    return 0;
 }
 
 // @brief take a string and execute it
