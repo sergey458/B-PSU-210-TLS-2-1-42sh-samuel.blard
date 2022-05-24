@@ -8,7 +8,7 @@
 ## Variable to be modified
 rm = rm -rf
 
-TARGET = mysh
+TARGET = 42sh
 
 CFLAGS = -Iinclude
 
