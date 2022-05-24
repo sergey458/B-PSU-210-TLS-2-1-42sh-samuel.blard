@@ -64,7 +64,7 @@ int did_getline_work(minishell_t *mysh, char *str, int byte_read)
 
     if (byte_read <= 0 || str[0] == '\0') {
         my_putstr("exit\n");
-        exit(84);
+        exit(0);
     }
     array = my_str_split(str, ' ');
     if (is_builtin(mysh, array[0], array[1]) == 1) {
