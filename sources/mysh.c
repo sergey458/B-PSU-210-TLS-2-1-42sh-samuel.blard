@@ -90,7 +90,8 @@ int mish(int argc, char **argv, char **env)
     mysh_struct = malloc(sizeof(minishell_t));
     init_struct(mysh_struct, env);
     while (mysh_struct->exit == 0) {
-        my_putstr("$> ");
+        if (isatty(0) == 1)
+            my_putstr("$> ");
         byte_read = getline(&str, &size, stdin);
         str[my_strlen(str)] = '\0';
         did_getline_work(mysh_struct, str, byte_read);
