@@ -66,7 +66,8 @@ int did_getline_work(minishell_t *mysh, char *str, int byte_read)
         my_putstr("exit\n");
         exit(0);
     }
-    array = my_str_split(str, ' ');
+    str = clean_str(str);
+    array = my_str_to_word_array(str, ' ');
     if (is_builtin(mysh, array[0], array[1]) == 1) {
         return (1);
     } else {
