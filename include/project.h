@@ -27,6 +27,10 @@
         int number_of_comment;
     } args_splitter_t;
 
+    //@brief struct
+    // @param args The differents args splited
+    // @param action_to_do The differents action to do
+    // @param number_of_action used in the making not usable after
     typedef struct args_separator_s {
         char **args;
         char **action_to_do;
