@@ -2,12 +2,13 @@
 ** EPITECH PROJECT, 2022
 ** 42sh
 ** File description:
-** Separate the given string into different parts
-*/  
+** Separate the given string into different part
+*/
 
 #include <stdio.h>
 #include <stdlib.h>
 #include "libmy.h"
+#include "project.h"
 
 // @brief find if the separator is in the string
 // @param str the string to check
@@ -78,12 +79,14 @@ void get_commands(char *str, args_separator_t *args)
         free(temp_array[0]);
         if (cnt + 1 < args->number_of_args)
             free(temp_array[1]);
+        else {
+            args->args[cnt + 1] = my_strcopy(temp_array[1]);
+            args->args[cnt + 2] = NULL;
+            free(temp_array[1]);
+        }
     }
     free(temp_str);
-    args->args[args->number_of_args] = my_strcopy(temp_array[1]);
-    free(temp_array[1]);
     free(temp_array);
-    args->args[args->number_of_args + 1] = NULL;
 }
 
 // @brief This function split the string in commands and separators
@@ -103,5 +106,6 @@ args_separator_t get_each_command(char *str)
     get_separator(str, separators, &args);
     args.number_of_args = nb_of_separators;
     get_commands(str, &args);
+    clean_commands(&args);
     return (args);
 }
