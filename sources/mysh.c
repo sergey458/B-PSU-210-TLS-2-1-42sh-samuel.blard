@@ -70,7 +70,7 @@ int did_getline_work(minishell_t *mysh, char *str, int byte_read)
     }
     str = clean_str(str);
     array = my_str_to_word_array(str, ' ');
-    if (is_builtin(mysh, array[0], array[1]) == 1) {
+    if (is_builtin(mysh, array[0], array[1]) == 1)
         return (1);
     str[my_strlen(str) - 1] = '\0';
     argt = get_each_command(str);
