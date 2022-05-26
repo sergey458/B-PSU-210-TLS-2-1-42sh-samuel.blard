@@ -25,9 +25,11 @@ char *clean_str(char *str)
         new_str[j] = str[i];
         i++;
         j++;
-        while (str[i] == ' ')
+        while (str[i] == ' ' && str[i - 1] == ' ')
             i++;
     }
+    if (new_str[j - 1] == ' ')
+        j--;
     new_str[j] = '\0';
     free(str);
     return (new_str);
