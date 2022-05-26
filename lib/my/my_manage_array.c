@@ -72,14 +72,15 @@ char **my_str_split(char *str, char delim)
 {
     char **array = NULL;
 
-    if (str == NULL)
+    if (str == NULL) {
         return (NULL);
+    }
     array = malloc(sizeof(char *) * 3);
     if (array == NULL)
         return (NULL);
     array[0] = malloc(sizeof(char) * (my_strlen(str) + 1));
     array[1] = malloc(sizeof(char) * (my_strlen(str) + 1));
-    for (int cnt = 0, x = 0, y = 0; str[cnt] != '\n'; cnt++) {
+    for (int cnt = 0, x = 0, y = 0; str[cnt] != '\0'; cnt++) {
         if (str[cnt] == delim && x == 0) {
             x++;
             y = 0;

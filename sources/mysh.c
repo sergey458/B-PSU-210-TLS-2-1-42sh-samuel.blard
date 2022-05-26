@@ -61,6 +61,8 @@ void exec_command(minishell_t *mysh, char **array)
 int did_getline_work(minishell_t *mysh, char *str, int byte_read)
 {
     char **array = NULL;
+    args_separator_t argt;
+    int cnt = 0;
 
     if (byte_read <= 0 || str[0] == '\0') {
         my_putstr("exit\n");
@@ -70,10 +72,23 @@ int did_getline_work(minishell_t *mysh, char *str, int byte_read)
     array = my_str_to_word_array(str, ' ');
     if (is_builtin(mysh, array[0], array[1]) == 1) {
         return (1);
-    } else {
+    str[my_strlen(str) - 1] = '\0';
+    argt = get_each_command(str);
+    if (argt.args[0] == NULL)
         exec_command(mysh, array);
-        return (1);
+    else {
+        //Appelle ta fonction ici
+        //affiche tous les args of argt
+        for (cnt = 0; argt.args[cnt]; cnt++) {
+            printf("%s\n", argt.args[cnt]);
+        }
+        //affiche tous les action to do of argt
+        for (cnt = 0; argt.action_to_do[cnt]; cnt++) {
+            //printf("%s\n", argt.action_to_do[cnt]);
+            printf("");
+        }
     }
+    return (1);
 }
 
 // @brief Main minishell fonction

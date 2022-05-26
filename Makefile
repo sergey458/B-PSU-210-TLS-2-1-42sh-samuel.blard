@@ -19,7 +19,8 @@ SRC = 	sources/mysh.c	\
 		sources/my_manage_builtin.c	\
 		sources/cd_builtin.c	\
 		sources/env_builtin.c	\
-		sources/clean_str.c	\
+		sources/arg_separator.c	\
+		sources/arg_separator_rest.c	\
 
 OBJ = $(SRC:.c=.o)
 

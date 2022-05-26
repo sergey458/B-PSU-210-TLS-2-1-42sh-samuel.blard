@@ -13,7 +13,8 @@ SRC =   my_concat.c					\
 		my_putstr.c 				\
 		my_strcmp.c					\
 		my_strcopy.c				\
-		my_strlen.c
+		my_strlen.c					\
+		my_str_clean.c				\
 
 HDR = libmy.h \
 
