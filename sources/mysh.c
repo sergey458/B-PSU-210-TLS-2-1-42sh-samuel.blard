@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2022
-** Minishell2
+** 42sh
 ** File description:
-** Main file for Minishell2 Project
+** Main file for 42sh
 */
 
 #include <stdio.h>
@@ -68,11 +68,10 @@ int did_getline_work(minishell_t *mysh, char *str, int byte_read)
         my_putstr("exit\n");
         exit(0);
     }
-    str = clean_str(str);
+    str[my_strlen(str) - 1] = '\0';
     array = my_str_to_word_array(str, ' ');
     if (is_builtin(mysh, array[0], array[1]) == 1)
         return (1);
-    str[my_strlen(str) - 1] = '\0';
     argt = get_each_command(str);
     if (argt.args[0] == NULL)
         exec_command(mysh, array);
