@@ -7,6 +7,17 @@
 
 #ifndef libmy_h
     #define libmy_h
+    typedef struct args_splitter_s {
+        char **comment;
+        int *index_comment;
+        int number_of_comment;
+    } args_splitter_t;
+    typedef struct args_separator_s {
+        char **args;
+        char **action_to_do;
+        int number_of_args;
+    } args_separator_t;
+
 char *my_concat(char *first, char *second);
 char *my_concat_dir(char *first, char *second);
 int my_find_first_occurence(char *str, char c);
