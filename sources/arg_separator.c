@@ -75,12 +75,14 @@ void get_commands(char *str, args_separator_t *args)
     for (int cnt = 0; cnt < args->number_of_args; cnt++) {
         temp_array = my_str_split(temp_str, args->action_to_do[cnt][0]);
         args->args[cnt] = my_strcopy(temp_array[0]);
-        temp_str = my_strcopy(temp_array[1]);
+        temp_str = my_strcopy(temp_array[1] +
+        (my_strlen(args->action_to_do[cnt]) - 1));
         free(temp_array[0]);
         if (cnt + 1 < args->number_of_args)
             free(temp_array[1]);
         else {
-            args->args[cnt + 1] = my_strcopy(temp_array[1]);
+            args->args[cnt + 1] = my_strcopy(temp_array[1] +
+            (my_strlen(args->action_to_do[cnt]) - 1));
             args->args[cnt + 2] = NULL;
             free(temp_array[1]);
         }
