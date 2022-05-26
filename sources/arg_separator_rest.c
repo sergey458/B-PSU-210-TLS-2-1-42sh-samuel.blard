@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "libmy.h"
+#include "project.h"
 
 // @brief take the part of a string between two "
 // @param str the string to take the part of
@@ -91,4 +92,12 @@ char **init_separators(void)
     separators[6] = "<";
     separators[7] = NULL;
     return (separators);
+}
+
+void clean_commands(args_separator_t *argt)
+{
+    for (int i = 0; argt->args[i] != NULL; i++) {
+        argt->args[i] = clean_str(argt->args[i]);
+    }
+    return;
 }
