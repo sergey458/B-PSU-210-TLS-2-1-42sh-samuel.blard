@@ -77,7 +77,7 @@ int did_getline_work(minishell_t *mysh, char *str, int byte_read)
     if (argt.args[0] == NULL)
         exec_command(mysh, array);
     else {
-        //Appelle ta fonction ici
+        /*Appelle ta fonction ici
         //affiche tous les args of argt
         for (cnt = 0; argt.args[cnt]; cnt++) {
             printf("%s\n", argt.args[cnt]);
@@ -86,7 +86,7 @@ int did_getline_work(minishell_t *mysh, char *str, int byte_read)
         for (cnt = 0; argt.action_to_do[cnt]; cnt++) {
             //printf("%s\n", argt.action_to_do[cnt]);
             printf("");
-        }
+        }*/
     }
     return (1);
 }
