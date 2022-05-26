@@ -47,12 +47,8 @@ char *get_name(char *str);
 char **get_path(char **env);
 void do_cd(minishell_t *mysh, char *fonc);
 char **transform_list_array(minishell_t *mysh);
-<<<<<<< HEAD
-char *clean_str(char *str);
-=======
 args_separator_t get_each_command(char *str);
 char **init_separators(void);
 void clean_commands(args_separator_t *argt);
->>>>>>> arg_separator
 
 #endif
