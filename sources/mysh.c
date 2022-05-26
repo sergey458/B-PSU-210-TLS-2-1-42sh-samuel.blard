@@ -76,6 +76,7 @@ int did_getline_work(minishell_t *mysh, char *str, int byte_read)
     if (argt.args[0] == NULL)
         exec_command(mysh, array);
     else {
+        conditions(mysh, argt.args, argt.action_to_do);
         /*Appelle ta fonction ici
         //affiche tous les args of argt
         for (cnt = 0; argt.args[cnt]; cnt++) {
