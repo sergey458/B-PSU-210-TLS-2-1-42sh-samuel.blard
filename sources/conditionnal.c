@@ -56,6 +56,7 @@ int get_cmd(minishell_t *mysh, char **cmd, char *sep, int count_or)
         fd = open("temp", O_RDONLY);
         if (fd == -1)
             return count_or;
+        close(fd);
         remove("temp");
     }
     return 0;
