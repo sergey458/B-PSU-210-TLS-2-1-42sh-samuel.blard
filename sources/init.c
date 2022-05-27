@@ -67,6 +67,7 @@ void static init_set_env(minishell_t *mysh, char *name, char *data)
     }
     if (my_strcmp(new->name, "PWD") == 0) {
         mysh->pwd = my_strcopy(new->data);
+        mysh->old_pwd = my_strcopy(new->data);
     }
     new->next = NULL;
 }
