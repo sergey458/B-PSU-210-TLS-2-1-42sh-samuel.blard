@@ -19,6 +19,7 @@
         char **path;
         char *pwd;
         char *new_pwd;
+        char *old_pwd;
     } minishell_t;
 
     typedef struct args_splitter_s {
