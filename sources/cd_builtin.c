@@ -46,6 +46,8 @@ int call_cd(minishell_t *mysh, char *str)
 int cd_add_pwd(minishell_t *mysh)
 {
     set_env(mysh, my_concat("OLDPWD ", mysh->pwd));
+    free(mysh->old_pwd);
+    mysh->old_pwd = my_strcopy(mysh->pwd);
     free(mysh->pwd);
     mysh->pwd = my_strcopy(mysh->new_pwd);
     set_env(mysh, my_concat("PWD ", mysh->pwd));
@@ -62,6 +64,13 @@ void do_cd(minishell_t *mysh, char *fonc)
     int str_counted = 0;
     int error = 0;
 
+    if (my_strlen(fonc) == 1 && fonc[0] == '-') {
+        mysh->new_pwd = my_strcopy(mysh->old_pwd);
+        cd_add_pwd(mysh);
+        my_putstr(mysh->pwd);
+        my_putchar('\n');
+        return;
+    }
     array = my_str_to_word_array(fonc, '/');
     str_counted = str_count(array);
     mysh->new_pwd = my_strcopy(mysh->pwd);
