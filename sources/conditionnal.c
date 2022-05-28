@@ -71,7 +71,7 @@ static int get_pipe(minishell_t *mysh, char **cmd, int count_pipe)
     cmd_pipe = malloc(sizeof(char *) * (count_pipe + 1));
     for (int i = 0; i < count_pipe; i++)
         cmd_pipe[i] = strcpy(cmd_pipe[i], cmd[i]);
-    //exec_pipe(mysh, cmd_pipe);
+    exec_pipe(mysh, cmd_pipe);
     return count_pipe;
 }
 

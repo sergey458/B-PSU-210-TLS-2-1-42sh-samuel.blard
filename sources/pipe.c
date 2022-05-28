@@ -35,6 +35,8 @@ void exec_right_side(minishell_t *mysh, char **cmd, int tube[2])
 
 int exec_pipe(minishell_t *mysh, char **cmd)
 {
+//	my_putstr(cmd[0]);
+//	my_putstr(cmd[1]);
 	cmd[0] = "ls -la";
 	cmd[1] = "grep t";
 	char **command_one = my_str_to_word_array(cmd[0], ' ');
