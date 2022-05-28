@@ -64,16 +64,26 @@ int get_cmd(minishell_t *mysh, char **cmd, char *sep, int count_or)
     return 0;
 }
 
+static int get_pipe(minishell_t *mysh, char **cmd, int count_pipe)
+{
+    char **cmd_pipe = NULL;
+
+    cmd_pipe = malloc(sizeof(char *) * (count_pipe + 1));
+    for (int i = 0; i < count_pipe; i++)
+        cmd_pipe[i] = strcpy(cmd_pipe[i], cmd[i]);
+    //exec_pipe(mysh, cmd_pipe);
+    return count_pipe;
+}
+
 void conditions(minishell_t *mysh, char **cmd, char **condition)
 {
-    int count_or = 0;
     int status = 0;
 
     for (int i = 0; cmd[i] != NULL; i++) {
-        count_or = counter(condition, "||", i);
-        if (condition[i] != NULL) {
-            i = i + get_cmd(mysh, my_str_to_word_array(cmd[i], ' '), condition[i], count_or);
-        }
+        if (condition[i] == "|" && cmd[i + 1] != NULL)
+            i = i + get_pipe(mysh, cmd, counter(condition, "|", i));
+        if (condition[i] != NULL)
+            i = i + get_cmd(mysh, my_str_to_word_array(cmd[i], ' '), condition[i], counter(condition, "||", i));
         else
             exec_cond(mysh, my_str_to_word_array(cmd[i], ' '), &status);
     }

@@ -23,6 +23,7 @@ SRC = 	sources/mysh.c	\
 		sources/arg_separator.c	\
 		sources/arg_separator_rest.c	\
 		sources/conditionnal.c 	\
+		sources/pipe.c	\
 
 OBJ = $(SRC:.c=.o)
 
