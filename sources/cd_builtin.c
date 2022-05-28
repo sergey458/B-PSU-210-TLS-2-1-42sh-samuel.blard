@@ -46,6 +46,8 @@ int call_cd(minishell_t *mysh, char *str)
 int cd_add_pwd(minishell_t *mysh)
 {
     set_env(mysh, my_concat("OLDPWD ", mysh->pwd));
+    free(mysh->old_pwd);
+    mysh->old_pwd = my_strcopy(mysh->pwd);
     free(mysh->pwd);
     mysh->pwd = my_strcopy(mysh->new_pwd);
     set_env(mysh, my_concat("PWD ", mysh->pwd));
@@ -53,16 +55,30 @@ int cd_add_pwd(minishell_t *mysh)
     return (0);
 }
 
+// @brief the special case where cd is called with the option -
+// @param mysh, the minishell
+// @return the return value of the function
+int cd_opt(minishell_t *mysh)
+{
+    mysh->new_pwd = my_strcopy(mysh->old_pwd);
+    cd_add_pwd(mysh);
+    my_putstr(mysh->pwd);
+    my_putchar('\n');
+    return (0);
+}
+
 // @brief change the pwd from the environment
 // @param mysh the struct for the shell
 // @param str the string to move the pwd with
-void do_cd(minishell_t *mysh, char *fonc)
+void do_cd(minishell_t *mysh, char *f)
 {
     char **array = NULL;
     int str_counted = 0;
     int error = 0;
 
-    array = my_str_to_word_array(fonc, '/');
+    if (f == NULL || (my_strlen(f) == 1 && f[0] == '-' && cd_opt(mysh) == 0))
+        return;
+    array = my_str_to_word_array(f, '/');
     str_counted = str_count(array);
     mysh->new_pwd = my_strcopy(mysh->pwd);
     for (int i = 0; i < str_counted && error == 0; i++) {
@@ -74,6 +90,6 @@ void do_cd(minishell_t *mysh, char *fonc)
     if (error == 0 && cd_add_pwd(mysh) == 0)
         return;
     my_putstr("bash: cd: ");
-    my_putstr(fonc);
+    my_putstr(f);
     my_putstr(": No such file or directory\n");
 }

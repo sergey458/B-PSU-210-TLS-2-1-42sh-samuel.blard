@@ -26,32 +26,38 @@ static int counter(char **cond, char *to_find, int start)
     return counter;
 }
 
-int exec_cond(minishell_t *mysh, char **array)
+void exec_cond(minishell_t *mysh, char **array, int *status)
 {
+    int fd = 0;
     pid_t pid = fork();
 
     if (pid == 0) {
         if (execute_command(mysh, array) == -1) {
             my_putstr(array[0]);
             my_putstr(": Command not found.\n");
-            return 1;
+            fd = open("temp", O_RDWR | O_CREAT | O_TRUNC, 0644);
         }
+        close(fd);
         exit(0);
     } else {
         wait(NULL);
     }
-    return 0;
 }
 
 int get_cmd(minishell_t *mysh, char **cmd, char *sep, int count_or)
 {
-    int status = 0;
+    int fd = 0;
+    int *status;
 
     if (my_strcmp(sep, "&&") == 0)
-        exec_cond(mysh, cmd);
+        exec_cond(mysh, cmd, status);
     if (my_strcmp(sep, "||") == 0) {
-        if (exec_cond(mysh, cmd) == 0)
+        exec_cond(mysh, cmd, status);
+        fd = open("temp", O_RDONLY);
+        if (fd == -1)
             return count_or;
+        close(fd);
+        remove("temp");
     }
     if (my_strcmp(sep, "|") == 0)
         exec_pipe(mysh, cmd);
@@ -61,12 +67,14 @@ int get_cmd(minishell_t *mysh, char **cmd, char *sep, int count_or)
 void conditions(minishell_t *mysh, char **cmd, char **condition)
 {
     int count_or = 0;
+    int status = 0;
 
     for (int i = 0; cmd[i] != NULL; i++) {
         count_or = counter(condition, "||", i);
-        if (condition[i] != NULL)
+        if (condition[i] != NULL) {
             i = i + get_cmd(mysh, my_str_to_word_array(cmd[i], ' '), condition[i], count_or);
+        }
         else
-            exec_cond(mysh, my_str_to_word_array(cmd[i], ' '));
+            exec_cond(mysh, my_str_to_word_array(cmd[i], ' '), &status);
     }
 }

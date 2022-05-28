@@ -19,6 +19,7 @@
         char **path;
         char *pwd;
         char *new_pwd;
+        char *old_pwd;
     } minishell_t;
 
     typedef struct args_splitter_s {
@@ -37,7 +38,7 @@
         int number_of_args;
     } args_separator_t;
 
-int is_builtin(minishell_t *mysh, char *fonc, char *arg);
+int is_builtin(minishell_t *mysh, char *fonc, char *arg, char *cmd);
 void init_struct(minishell_t *mysh_struct, char **env);
 void disp_env(minishell_t *mysh);
 void set_env(minishell_t *mysh, char *str);

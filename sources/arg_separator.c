@@ -68,27 +68,26 @@ void get_separator(char *str, char **sep, args_separator_t *args)
 //@return Nothing: the struct is filled
 void get_commands(char *str, args_separator_t *args)
 {
-    char **temp_array = NULL;
-    char *temp_str = NULL;
+    char **t_ar = NULL;
+    char *t_s = NULL;
 
-    temp_str = my_strcopy(str);
+    t_s = my_strcopy(str);
     for (int cnt = 0; cnt < args->number_of_args; cnt++) {
-        temp_array = my_str_split(temp_str, args->action_to_do[cnt][0]);
-        args->args[cnt] = my_strcopy(temp_array[0]);
-        temp_str = my_strcopy(temp_array[1] +
-        (my_strlen(args->action_to_do[cnt]) - 1));
-        free(temp_array[0]);
+        t_ar = my_str_split(t_s, args->action_to_do[cnt][0]);
+        args->args[cnt] = my_strcopy(t_ar[0]);
+        t_s = my_strcopy(t_ar[1] + (my_strlen(args->action_to_do[cnt]) - 1));
+        free(t_ar[0]);
         if (cnt + 1 < args->number_of_args)
-            free(temp_array[1]);
+            free(t_ar[1]);
         else {
-            args->args[cnt + 1] = my_strcopy(temp_array[1] +
+            args->args[cnt + 1] = my_strcopy(t_ar[1] +
             (my_strlen(args->action_to_do[cnt]) - 1));
             args->args[cnt + 2] = NULL;
-            free(temp_array[1]);
+            free(t_ar[1]);
         }
     }
-    free(temp_str);
-    free(temp_array);
+    free(t_s);
+    free(t_ar);
 }
 
 // @brief This function split the string in commands and separators
