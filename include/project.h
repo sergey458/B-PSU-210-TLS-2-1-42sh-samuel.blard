@@ -52,6 +52,7 @@ args_separator_t get_each_command(char *str);
 char **init_separators(void);
 void clean_commands(args_separator_t *argt);
 void conditions(minishell_t *mysh, char **cmd, char **condition);
+int exec_pipe(minishell_t *mysh, char **cmd);
 int execute_command(minishell_t *mysh, char **array);
 
 #endif
