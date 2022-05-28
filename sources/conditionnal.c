@@ -53,10 +53,8 @@ int get_cmd(minishell_t *mysh, char **cmd, char *sep, int count_or)
         if (exec_cond(mysh, cmd) == 0)
             return count_or;
     }
-    /*
     if (my_strcmp(sep, "|") == 0)
         exec_pipe(mysh, cmd);
-    */
     return 0;
 }
 

@@ -16,6 +16,7 @@ LDFLAGS = -L./ -lmy
 
 SRC = 	sources/mysh.c	\
 		sources/init.c	\
+		sources/pipe.c	\
 		sources/my_manage_builtin.c	\
 		sources/cd_builtin.c	\
 		sources/env_builtin.c	\
