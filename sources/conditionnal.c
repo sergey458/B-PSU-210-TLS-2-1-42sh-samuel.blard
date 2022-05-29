@@ -80,7 +80,7 @@ void conditions(minishell_t *mysh, char **cmd, char **condition)
     int status = 0;
 
     for (int i = 0; cmd[i] != NULL; i++) {
-        if (my_strcmp(condition[i], "|") == 0 && cmd[i + 1] != NULL)
+        if (my_strcmp(condition[i], "|") == 0 && cmd[i + counter(condition, "|", i)] != NULL)
             i = i + get_pipe(mysh, cmd, counter(condition, "|", i));
         else if (condition[i] != NULL)
             i = i + get_cmd(mysh, my_str_to_word_array(cmd[i], ' '),
