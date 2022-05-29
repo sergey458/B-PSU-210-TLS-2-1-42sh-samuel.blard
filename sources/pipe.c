@@ -35,10 +35,6 @@ void exec_right_side(minishell_t *mysh, char **cmd, int tube[2])
 
 int exec_pipe(minishell_t *mysh, char **cmd)
 {
-//	my_putstr(cmd[0]);
-//	my_putstr(cmd[1]);
-	cmd[0] = "ls -la";
-	cmd[1] = "grep t";
 	char **command_one = my_str_to_word_array(cmd[0], ' ');
 	int tube[2];
     int status;
@@ -47,8 +43,8 @@ int exec_pipe(minishell_t *mysh, char **cmd)
 	pid_t pid = fork();
 	if (pid == 0) {
 		close(tube[0]);
-        dup2(tube[1], STDOUT_FILENO);
-        execute_command(mysh, command_one);
+       dup2(tube[1], STDOUT_FILENO);
+       execute_command(mysh, command_one);
 		exit(0);
 	} else {
 		exec_right_side(mysh, cmd, tube);
