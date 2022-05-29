@@ -35,7 +35,7 @@ void exec_cond(minishell_t *mysh, char **array, int *status)
         if (execute_command(mysh, array) == -1) {
             my_putstr(array[0]);
             my_putstr(": Command not found.\n");
-            fd = open("temp", O_RDWR | O_CREAT | O_TRUNC, 0644);
+            fd = open(".temp", O_RDWR | O_CREAT | O_TRUNC, 0644);
         }
         close(fd);
         exit(0);
@@ -53,11 +53,11 @@ int get_cmd(minishell_t *mysh, char **cmd, char *sep, int count_or)
         exec_cond(mysh, cmd, status);
     if (my_strcmp(sep, "||") == 0) {
         exec_cond(mysh, cmd, status);
-        fd = open("temp", O_RDONLY);
+        fd = open(".temp", O_RDONLY);
         if (fd == -1)
             return count_or;
         close(fd);
-        remove("temp");
+        remove(".temp");
     }
     return 0;
 }
@@ -86,5 +86,6 @@ void conditions(minishell_t *mysh, char **cmd, char **condition)
             i = i + get_cmd(mysh, my_str_to_word_array(cmd[i], ' '), condition[i], counter(condition, "||", i));
         else
             exec_cond(mysh, my_str_to_word_array(cmd[i], ' '), &status);
+        remove(".temp");
     }
 }
